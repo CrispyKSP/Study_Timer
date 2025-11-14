@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Profile - {{ user.username }}</h2>
+  <p><strong>Points:</strong> {{ user.points }}</p>
+  <p><strong>Status:</strong> {% if user.premium %}👑 Premium{% else %}Free{% endif %}</p>
+  
+  <h3 style="margin-top: 24px;">🏆 Achievements ({{ achievements|length }})</h3>
+  <div class="achievement-grid">
+    {% for ach in achievements %}
+      <div class="achievement">
+        <div class="icon">{{ ach.icon }}</div>
+        <strong>{{ ach.name }}</strong>
+        <p style="font-size: 12px; color: #666;">{{ ach.description }}</p>
+      </div>
+    {% else %}
+      <p>Complete sessions to earn achievements!</p>
+    {% endfor %}
+  </div>
+  
+  <h3 style="margin-top: 24px;">🎨 Owned Items</h3>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    {% for o in owned %}
+      <span style="background: #667eea; color: white; padding: 6px 12px; border-radius: 6px;">{{ o }}</span>
+    {% else %}
+      <p>No items yet. Visit the shop!</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>🛒 Item Shop</h3>
+  <form action="/buy" method="post" style="display: flex; gap: 12px; align-items: end;">
+    <div style="flex: 1;">
+      <label>Choose an item:</label>
+      <select name="key">
+        {% for it in items %}
+          <option value="{{ it.key }}">
+            {{ it.name }} - {{ it.cost }} pts 
+            {% if it.premium_only %}(Premium Only){% endif %}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Purchase</button>
+  </form>
+</div>
+{% endblock %}

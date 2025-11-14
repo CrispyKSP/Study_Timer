@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>📊 Your Statistics</h2>
+  <div class="stats-grid">
+    <div class="stat-box">
+      <h3>{{ stats.total_sessions }}</h3>
+      <p>Total Sessions</p>
+    </div>
+    <div class="stat-box">
+      <h3>{{ stats.total_hours }}h</h3>
+      <p>Total Study Time</p>
+    </div>
+    <div class="stat-box">
+      <h3>{{ stats.week_minutes }}m</h3>
+      <p>This Week</p>
+    </div>
+    <div class="stat-box">
+      <h3>🔥 {{ stats.current_streak }}</h3>
+      <p>Day Streak</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Keep it up! 💪</h3>
+  <p>You're making great progress. Every session counts!</p>
+</div>
+{% endblock %}

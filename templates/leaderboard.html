@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>🏆 Leaderboards</h2>
+  
+  <h3>📅 Daily Top Students</h3>
+  <ul class="leaderboard-list">
+    {% for u, m in daily %}
+      <li>
+        <span>{{ loop.index }}. {{ u }}</span>
+        <strong>{{ m or 0 }} min</strong>
+      </li>
+    {% else %}
+      <li>No sessions today yet!</li>
+    {% endfor %}
+  </ul>
+  
+  <h3 style="margin-top: 24px;">📆 Weekly Top Students</h3>
+  <ul class="leaderboard-list">
+    {% for u, m in weekly %}
+      <li>
+        <span>{{ loop.index }}. {{ u }}</span>
+        <strong>{{ m or 0 }} min</strong>
+      </li>
+    {% else %}
+      <li>No sessions this week yet!</li>
+    {% endfor %}
+  </ul>
+  
+  <h3 style="margin-top: 24px;">📊 Monthly Top Students</h3>
+  <ul class="leaderboard-list">
+    {% for u, m in monthly %}
+      <li>
+        <span>{{ loop.index }}. {{ u }}</span>
+        <strong>{{ m or 0 }} min</strong>
+      </li>
+    {% else %}
+      <li>No sessions this month yet!</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

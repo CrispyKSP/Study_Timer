@@ -1,0 +1,4 @@
+body{font-family: Arial, sans-serif; padding:20px;}
+header{display:flex;justify-content:space-between;align-items:center}
+.card{border:1px solid #ddd;padding:12px;border-radius:8px;margin:8px 0}
+button{padding:8px 12px}

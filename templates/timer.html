@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>🎯 Focus Timer</h2>
+  <div id="timer-display">00:00</div>
+  <div style="text-align: center;">
+    <button onclick="startTimer(25)">25 min</button>
+    <button onclick="startTimer(30)">30 min</button>
+    <button onclick="startTimer(45)">45 min</button>
+    <button onclick="startTimer(60)">60 min</button>
+  </div>
+  <div style="text-align: center; margin-top: 16px;">
+    <button onclick="pauseTimer()" style="background: #ff6b6b;">Pause</button>
+    <button onclick="resetTimer()" style="background: #95a5a6;">Reset</button>
+  </div>
+  <p style="text-align: center; margin-top: 20px; color: #666;">
+    📊 Earn 20 points per session<br>
+    ⭐ Bonus +5 points for 40+ minute sessions
+  </p>
+</div>
+<script src="/static/js/timer.js"></script>
+{% endblock %}

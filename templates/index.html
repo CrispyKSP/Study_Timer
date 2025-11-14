@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Welcome back, {{ user.username }}! 👋</h2>
+  <div class="stats-grid">
+    <div class="stat-box">
+      <h3>{{ user.points }}</h3>
+      <p>Total Points</p>
+    </div>
+    <div class="stat-box">
+      <h3>⚡</h3>
+      <p>Ready to Focus</p>
+    </div>
+  </div>
+  <div style="margin-top: 24px; text-align: center;">
+    <a href="/timer"><button style="font-size: 20px; padding: 16px 40px;">Start Study Session</button></a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>💬 Daily Motivation</h3>
+  <p id="quote-text" style="font-style: italic; margin-top: 12px;">Loading...</p>
+</div>
+
+<script>
+fetch('/motivation')
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById('quote-text').textContent = '"' + data.quote + '"';
+  });
+</script>
+{% endblock %}
